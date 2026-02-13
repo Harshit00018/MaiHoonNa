@@ -36,13 +36,14 @@ const App = () => {
 
     try {
       // Form submission logic targeting a local server as per initial request
-      const response = await fetch("http://localhost:3000/submit-form", {
-        method: "POST",
-        headers: {
-          'Content-Type': 'application/x-www-form-urlencoded',
-        },
-        body: new URLSearchParams(formData),
-      });
+      const response = await fetch(`${import.meta.env.VITE_API_URL}/submit-form`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+        body: JSON.stringify(formData),
+        });
+
 
       if (response.ok) {
         setFormData({ name: '', gender: '', age: '', email: '', address: '' });
